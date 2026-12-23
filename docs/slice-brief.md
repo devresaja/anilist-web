@@ -33,7 +33,7 @@ langsung (itu inti "implement_design": desain → kode, bukan modal SS).
 | Jadwal tayang | `figcraft://node/1180` | `figcraft://node/1684` |
 | Design system | `figcraft://node/111` | — |
 
-Spesifikasi teks lengkap: `design/DESIGN.md`. Render PNG: `design/preview/*.png`.
+Spesifikasi teks lengkap: `docs/DESIGN.md`. Render PNG: `assets/preview/*.png`.
 Kalau MCP FigCraft tidak tersedia sama sekali di sesi kamu, bilang di laporan dan pakai
 PNG + DESIGN.md sebagai acuan.
 
@@ -66,10 +66,10 @@ Aturan teknis:
 ## Definition of done
 
 1. `npm run check` 0 error, `npm run build` sukses.
-2. Semua 5 route responsif, terlihat sama dengan `design/preview/*.png` pada 1440 dan 390.
+2. Semua 5 route responsif, terlihat sama dengan `assets/preview/*.png` pada 1440 dan 390.
    Verifikasi pakai `compare_design` FigCraft (capture build lalu bandingkan dengan frame);
    laporkan layer yang masih beda kalau ada.
-3. Screenshot hasil di `design/impl/` (desktop + mobile per layar) untuk review manusia.
+3. Screenshot hasil di `assets/impl/` (desktop + mobile per layar) untuk review manusia.
 4. Tidak ada `console.error`, tidak ada fetch gagal saat jaringan normal.
 5. Commit di branch `feat/slice-ui` dengan pesan jelas, lalu ringkas apa yang dibuat +
    apa yang belum (mis. data episode kosong dari Jikan untuk judul tertentu).

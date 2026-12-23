@@ -10,13 +10,13 @@ There is no account system, no personal list and no episode player. Trailers ope
 
 | Beranda | Cari | Jadwal |
 |---|---|---|
-| ![Beranda desktop](design/impl/01-beranda-desktop.png) | ![Cari desktop](design/impl/03-cari-desktop.png) | ![Jadwal desktop](design/impl/05-jadwal-desktop.png) |
+| ![Beranda desktop](assets/impl/01-beranda-desktop.png) | ![Cari desktop](assets/impl/03-cari-desktop.png) | ![Jadwal desktop](assets/impl/05-jadwal-desktop.png) |
 
 | Beranda mobile | Detail mobile | Jadwal mobile |
 |---|---|---|
-| ![Beranda mobile](design/impl/06-beranda-mobile.png) | ![Detail mobile](design/impl/08-detail-mobile.png) | ![Jadwal mobile](design/impl/09-jadwal-mobile.png) |
+| ![Beranda mobile](assets/impl/06-beranda-mobile.png) | ![Detail mobile](assets/impl/08-detail-mobile.png) | ![Jadwal mobile](assets/impl/09-jadwal-mobile.png) |
 
-More screenshots: [`design/impl`](design/impl) (implementation) and [`design/preview`](design/preview) (design renders).
+More screenshots: [`assets/impl`](assets/impl) (implementation) and [`assets/preview`](assets/preview) (design renders).
 
 ## Features
 
@@ -133,10 +133,12 @@ src/
     cari/                  Cari & saringan
     anime/[id]/            Detail anime
     jadwal/                Jadwal tayang
-design/
-  DESIGN.md                design specification
-  preview/                 design renders
+assets/
   impl/                    implementation screenshots
+  preview/                 design renders
+docs/
+  DESIGN.md                design specification
+  slice-brief.md           design handoff brief
 static/
   _redirects               Cloudflare Pages SPA fallback
 ```
@@ -177,7 +179,7 @@ That keeps routes such as `/anime/52991` working after a refresh. Direct uploads
 
 ## Design
 
-The UI was designed in FigCraft and implemented against the design specification in [`design/DESIGN.md`](design/DESIGN.md).
+The UI was designed in FigCraft and implemented against the design specification in [`docs/DESIGN.md`](docs/DESIGN.md).
 
 - Teal `#3DD8C5` is used for primary actions and active states.
 - Gold `#FFC857` is reserved for scores and ranks, always with dark text.
