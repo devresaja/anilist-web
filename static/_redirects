@@ -1,0 +1,2 @@
+/* Cloudflare Pages: SPA fallback untuk semua route (CSR, tanpa SSR). */
+/*    /index.html   200 */

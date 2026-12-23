@@ -1,0 +1,283 @@
+/* ============================================================
+   AniList Web — design tokens
+   Sumber: Documents/anilist-web/DESIGN.md (file FigCraft anilist-web)
+   ============================================================ */
+
+:root {
+	/* Warna */
+	--bg: #121314;
+	--surface: #18191b;
+	--surface-alt: #202124;
+	--surface-high: #26282b;
+	--border: #2a2c2f;
+
+	--primary: #3dd8c5;
+	--primary-deep: #0f7a70;
+	--primary-soft: #14312f;
+	--on-primary: #08100f;
+
+	--ink: #f4f4f5;
+	--muted: #b0abab;
+	--dim: #8e8a8a;
+
+	--gold: #ffc857;
+	--on-gold: #121314;
+	--danger: #ff5c6c;
+	--danger-soft: #3a1d22;
+	--success: #4ade9b;
+
+	/* Turunan aksi & panel */
+	--primary-hover: #63e6d6;
+	--primary-soft-hover: #17403c;
+	--on-poster: #ffffff;
+	--muted-deep: #9c9797;
+
+	/* Band hero & panel bernuansa teal */
+	--hero-bg: #0e2420;
+	--hero-bg-alt: #0f2320;
+	--hero-border: #1d4a43;
+	--hero-motif: #12403a;
+	--hero-motif-2: #155048;
+	--hero-synopsis: #cfcaca;
+	--hero-muted: #9fbfba;
+	--hero-dim: #8fb8b1;
+	--hero-copy: #cfe6e1;
+	--hero-chip-ink: #bfe9e2;
+	--panel-tint: #171e1d;
+	--pill-bg: #1a1c1f;
+	--nav-bg: #0b0c0d;
+	--trailer-bg: #20303a;
+
+	/* Poster placeholder (7 varian, sama dengan komponen AnimeCard) */
+	--poster-teal: #0f7a70;
+	--poster-coral: #c24b5e;
+	--poster-gold: #d9a13b;
+	--poster-slate: #46648a;
+	--poster-moss: #5c7048;
+	--poster-plum: #74455f;
+	--poster-ink: #23262b;
+
+	/* Radius */
+	--r-sm: 8px;
+	--r-md: 12px;
+	--r-card: 16px;
+	--r-panel: 20px;
+	--r-pill: 999px;
+
+	/* Spasi (skala 4) */
+	--s-1: 4px;
+	--s-2: 8px;
+	--s-3: 12px;
+	--s-4: 16px;
+	--s-5: 24px;
+	--s-6: 32px;
+	--s-7: 40px;
+	--s-8: 64px;
+
+	/* Tata letak */
+	--content: 1240px;
+	--gutter: 100px;
+	--header-h: 88px;
+	--mobile-nav-h: 68px;
+
+	/* Tipografi */
+	--font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+	--font-body: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+
+	--t-display: 36px;
+	--t-title: 32px;
+	--t-title-sm: 27px;
+	--t-section: 21px;
+	--t-card: 19px;
+	--t-lead: 17px;
+	--t-body: 15px;
+	--t-meta: 13px;
+	--t-caption: 12px;
+
+	/* Gerak */
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--fast: 120ms;
+	--normal: 200ms;
+
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--bg);
+	color: var(--ink);
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: var(--t-body);
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-display);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	margin: 0;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--t-title);
+	line-height: 1.15;
+}
+h2 {
+	font-size: var(--t-section);
+	line-height: 1.2;
+}
+h3 {
+	font-size: var(--t-lead);
+	line-height: 1.25;
+}
+
+p {
+	margin: 0;
+	max-width: 70ch;
+}
+
+a {
+	color: var(--primary);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+/* Fokus keyboard terlihat di semua elemen interaktif */
+:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+::selection {
+	background: var(--primary-soft);
+	color: var(--ink);
+}
+
+/* Scrollbar gelap, tipis */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--border) transparent;
+}
+
+/* Utilitas kecil yang dipakai di banyak layar */
+.container {
+	width: 100%;
+	max-width: var(--content);
+	margin-inline: auto;
+	padding-inline: var(--s-5);
+}
+
+/* Bingkai halaman: 1240 px di desktop, 20 px gutter di ponsel. */
+.page {
+	width: min(var(--content), calc(100% - 64px));
+	margin-inline: auto;
+	padding-block: 32px 96px;
+}
+
+@media (max-width: 1023px) {
+	.page {
+		width: calc(100% - 40px);
+		padding-block: 24px 140px;
+	}
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.dim {
+	color: var(--dim);
+}
+
+.caption {
+	font-size: var(--t-caption);
+	color: var(--muted);
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--r-card);
+}
+
+/* Scroll horizontal untuk rail, tanpa scrollbar terlihat di mobile */
+.rail {
+	display: flex;
+	gap: var(--s-5);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	padding-bottom: var(--s-1);
+}
+.rail::-webkit-scrollbar {
+	display: none;
+}
+.rail > * {
+	scroll-snap-align: start;
+	flex: 0 0 auto;
+}
+
+@media (min-width: 1024px) {
+	:root {
+		--gutter: 100px;
+	}
+}
+
+@media (max-width: 1023px) {
+	:root {
+		--gutter: 20px;
+		--header-h: 88px;
+		--page-pad: 20px;
+		--t-display: 27px;
+		--t-title: 27px;
+		--t-title-sm: 25px;
+		--t-section: 19px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
